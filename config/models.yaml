@@ -1,0 +1,46 @@
+# 모델 프리셋 정의 (OmegaConf로 로드 — ${oc.env:VAR}로 환경변수 참조 가능)
+#
+# 참조 방법: agents.yaml의 model: 필드 또는 RECIPE_AGENT_MODEL 환경변수에
+# 프리셋 이름(예: glm-5.2)을 쓴다. 프리셋에 없는 이름이면 OpenRouter 모델 id로
+# 간주해 기본 설정으로 호출한다.
+#
+# 각 프리셋 필드:
+#   model    (필수) provider의 모델 id
+#   base_url (선택) OpenAI 호환 endpoint. 생략 시 OpenRouter
+#   api_key  (선택) ${oc.env:...}로 env에서 로딩. 생략 시 OPENROUTER_API_KEY
+#   params   (선택) ChatOpenRouter(=ChatOpenAI) 생성자에 그대로 전달되는 kwargs.
+#            temperature, max_tokens, top_p, reasoning, extra_body, model_kwargs 등
+#            정의만 하면 바로 들어간다.
+
+default: hy3-free
+
+models:
+  hy3-free:
+    model: tencent/hy3:free
+    base_url: https://openrouter.ai/api/v1
+    api_key: ${oc.env:OPENROUTER_API_KEY}
+    params:
+      temperature: 0.1
+      reasoning:
+        effort: high
+
+  glm-5.2:
+    model: z-ai/glm-5.2
+    base_url: https://openrouter.ai/api/v1
+    api_key: ${oc.env:OPENROUTER_API_KEY}
+    params:
+      temperature: 0.1
+      reasoning:
+        effort: high
+
+  # 다른 OpenAI 호환 endpoint 예시 (사내 vLLM 서버 등)
+  # local-vllm:
+  #   model: Qwen/Qwen3-32B
+  #   base_url: http://localhost:8000/v1
+  #   api_key: ${oc.env:VLLM_API_KEY}
+  #   params:
+  #     temperature: 0.0
+  #     max_tokens: 8192
+  #     extra_body:
+  #       chat_template_kwargs:
+  #         enable_thinking: true

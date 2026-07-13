@@ -1,0 +1,31 @@
+[project]
+name = "recipe-agent"
+version = "0.1.0"
+description = "반도체 etch 공정 recipe 추천 deep agent (deepagents + GLM-5.2 via OpenRouter)"
+readme = "README.md"
+authors = [
+    { name = "zery08", email = "zery.choi@gmail.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "deepagents>=0.3",
+    "langchain>=1.0",
+    "langchain-openai>=1.0",
+    "omegaconf>=2.3.1",
+    "prompt-toolkit>=3.0.52",
+    "python-dotenv>=1.0",
+    "pyyaml>=6.0.3",
+    "rich>=15.0.0",
+]
+
+[project.scripts]
+recipe-agent = "recipe_agent.main:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+# uv tool 설치본에서 `recipe-agent init`이 쓸 기본 설정/skill을 wheel에 동봉
+[tool.hatch.build.targets.wheel.force-include]
+"config" = "src/recipe_agent/defaults/config"
+"workspace/skills" = "src/recipe_agent/defaults/skills"
